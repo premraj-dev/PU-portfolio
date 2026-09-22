@@ -37,6 +37,16 @@ const projects: Project[] = [
     demo: 'https://nutricore-iui0.onrender.com',
   },
   {
+    title: 'Nagrik',
+    status: 'Completed',
+    category: 'ML/AI',
+    description:
+      'A civic intelligence portal that uses AI to help citizens navigate local public services, file issues, and access benefits.',
+    tech: ['React', 'Vite', 'Express', 'Drizzle ORM', 'Neon PostgreSQL', 'Tailwind CSS'],
+    github: 'https://github.com/premraj-dev/Nagrik',
+    demo: 'https://premraj-dev.github.io/Nagrik/',
+  },
+  {
     title: 'Crypto Price Prediction System',
     status: 'Completed',
     category: 'ML/AI',
