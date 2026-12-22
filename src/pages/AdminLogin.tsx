@@ -27,9 +27,9 @@ export default function AdminLogin() {
   }
 
   return (
-    <div style={styles.wrapper}>
+    <main style={styles.wrapper}>
       <form style={styles.card} onSubmit={handleSubmit}>
-        <h1 style={styles.heading}>Admin login</h1>
+        <h1 id="main-content" tabIndex={-1} style={styles.heading}>Admin login</h1>
         <p style={styles.subheading}>Sign in to manage your portfolio projects.</p>
 
         <label style={styles.label} htmlFor="email">Email</label>
@@ -40,7 +40,6 @@ export default function AdminLogin() {
           onChange={(e) => setEmail(e.target.value)}
           style={styles.input}
           required
-          autoFocus
         />
 
         <label style={styles.label} htmlFor="password">Password</label>
@@ -53,13 +52,13 @@ export default function AdminLogin() {
           required
         />
 
-        {error && <p style={styles.error}>{error}</p>}
+        {error && <p style={styles.error} role="alert">{error}</p>}
 
         <button type="submit" style={styles.button} disabled={loading}>
           {loading ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
-    </div>
+    </main>
   );
 }
 
@@ -69,38 +68,37 @@ const styles: { [key: string]: CSSProperties } = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: '#0f0f10',
+    background: 'rgb(var(--color-bg))',
     padding: '1rem',
   },
   card: {
     width: '100%',
     maxWidth: 360,
-    background: '#18181b',
-    border: '1px solid #2a2a2e',
-    borderRadius: 12,
+    background: 'rgb(var(--color-card))',
+    border: '1px solid rgb(var(--color-border) / 0.12)',
+    borderRadius: 'var(--radius-card)',
     padding: '2rem',
     display: 'flex',
     flexDirection: 'column',
   },
-  heading: { color: '#fafafa', fontSize: '1.4rem', margin: 0 },
-  subheading: { color: '#a1a1aa', fontSize: '0.9rem', marginTop: 4, marginBottom: '1.5rem' },
-  label: { color: '#d4d4d8', fontSize: '0.85rem', marginBottom: 6, marginTop: '1rem' },
+  heading: { color: 'rgb(var(--color-ink))', fontSize: '1.4rem', margin: 0 },
+  subheading: { color: 'rgb(var(--color-ink-secondary))', fontSize: '0.9rem', marginTop: 4, marginBottom: '1.5rem' },
+  label: { color: 'rgb(var(--color-ink-secondary))', fontSize: '0.85rem', marginBottom: 6, marginTop: '1rem' },
   input: {
-    background: '#0f0f10',
-    border: '1px solid #2a2a2e',
-    borderRadius: 8,
+    background: 'rgb(var(--color-bg-50))',
+    border: '1px solid rgb(var(--color-control-border))',
+    borderRadius: 'var(--radius-control)',
     padding: '0.6rem 0.75rem',
-    color: '#fafafa',
+    color: 'rgb(var(--color-ink))',
     fontSize: '0.95rem',
-    outline: 'none',
   },
-  error: { color: '#f87171', fontSize: '0.85rem', marginTop: '0.75rem' },
+  error: { color: 'rgb(var(--color-danger))', fontSize: '0.85rem', marginTop: '0.75rem' },
   button: {
     marginTop: '1.5rem',
-    background: '#fafafa',
-    color: '#0f0f10',
+    background: 'rgb(var(--color-accent))',
+    color: 'rgb(var(--color-on-accent))',
     border: 'none',
-    borderRadius: 8,
+    borderRadius: 'var(--radius-control)',
     padding: '0.7rem',
     fontWeight: 600,
     fontSize: '0.95rem',

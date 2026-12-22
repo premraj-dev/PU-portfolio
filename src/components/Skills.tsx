@@ -1,111 +1,87 @@
-import { motion } from 'framer-motion';
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import { Code2, BrainCircuit, Database, Cloud, MessageSquare } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  BrainCircuit,
+  Blocks,
+  Cloud,
+  Code2,
+  Cpu,
+  Factory,
+  type LucideIcon,
+} from 'lucide-react';
+import { SKILL_GROUPS } from '../data/skills';
+import SectionHeading from './SectionHeading';
 
-const skillGroups = [
-  {
-    icon: Code2,
-    title: 'Core Languages',
-    skills: ['Python', 'R', 'SQL', 'JavaScript', 'TypeScript'],
-  },
-  {
-    icon: BrainCircuit,
-    title: 'Machine Learning',
-    skills: [
-      'PyTorch',
-      'TensorFlow',
-      'Scikit-Learn',
-      'HuggingFace',
-      'XGBoost',
-      'MLflow',
-    ],
-  },
-  {
-    icon: Database,
-    title: 'Data Operations',
-    skills: [
-      'Pandas',
-      'Numpy',
-      'Polars',
-      'Apache Spark',
-      'PostgreSQL',
-    ],
-  },
-  {
-    icon: Cloud,
-    title: 'Architecture',
-    skills: [
-      'Docker',
-      'FastAPI',
-      'Flask',
-      'AWS',
-      'Git',
-      'CI/CD',
-      'VS Code',
-    ],
-  },
-  {
-    icon: MessageSquare,
-    title: 'Soft Skills',
-    skills: [
-      'Leadership',
-      'Communication',
-      'Problem Solving',
-      'Teamwork',
-      'Critical Thinking',
-    ],
-  },
-];
+const SKILL_ICONS: Record<(typeof SKILL_GROUPS)[number]['title'], LucideIcon> = {
+  'Artificial Intelligence': BrainCircuit,
+  Programming: Code2,
+  'Software Engineering': Blocks,
+  'Industrial Automation': Factory,
+  'Embedded Systems': Cpu,
+  'Development and Deployment': Cloud,
+};
 
 export default function Skills() {
-  const { ref, isVisible } = useScrollReveal();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="skills" className="py-24 md:py-32">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <h2 className="section-header text-3xl md:text-4xl gradient-text mb-16">
-            Technical Arsenal
-          </h2>
+    <section
+      id="skills"
+      className="section-space border-t border-border/10"
+      aria-labelledby="skills-heading"
+    >
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="03 / TECHNICAL TOOLKIT"
+          title="Tools for creation."
+          titleId="skills-heading"
+          description="A practical toolkit shaped by documented projects, internships, and hands-on prototyping."
+        />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {skillGroups.map((group, gi) => (
-              <motion.div
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {SKILL_GROUPS.map((group, index) => {
+            const Icon = SKILL_ICONS[group.title];
+
+            return (
+              <motion.article
                 key={group.title}
-                className="glass-card p-6"
-                initial={{ opacity: 0, y: 30 }}
+                className="card-interactive rounded-card border border-border/10 bg-card p-5 shadow-card sm:p-6"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: gi * 0.15, duration: 0.5 }}
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.4,
+                  delay: shouldReduceMotion ? 0 : index * 0.05,
+                  ease: 'easeOut',
+                }}
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-lg bg-black/5 flex items-center justify-center">
-                    <group.icon size={20} className="text-black" />
-                  </div>
-                  <h3 className="font-heading font-semibold text-text-primary">
-                    {group.title}
-                  </h3>
+                <div className="mb-5 flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-control border border-accent/20 bg-accent/10 text-accent"
+                  >
+                    <Icon size={19} strokeWidth={1.8} />
+                  </span>
+                  <h3 className="type-heading-3 text-primary">{group.title}</h3>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <ul
+                  className="flex flex-wrap gap-2"
+                  aria-label={`${group.title} skills`}
+                >
                   {group.skills.map((skill) => (
-                    <span
+                    <li
                       key={skill}
-                      className="tech-pill"
+                      className="rounded-pill border border-border/10 bg-surface px-3 py-1.5 text-xs leading-5 text-secondary"
                     >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+                </ul>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

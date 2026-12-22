@@ -1,106 +1,118 @@
-import { motion } from 'framer-motion';
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import { Briefcase, Calendar, Sparkles } from 'lucide-react';
-
-const experiences = [
-  {
-    role: 'Machine Learning Intern',
-    company: 'Intern Spot Innovation Pvt Ltd',
-    duration: 'Feb 2026 – Apr 2026',
-    description: 'Developed ML workflows, data preprocessing pipelines, and predictive models for real-world AI applications in production environments.',
-    tag: 'Latest',
-  },
-  {
-    role: 'AI/ML Virtual Intern',
-    company: 'EduSkills AICTE + Google for Developers',
-    duration: 'Apr 2025 – Jun 2025',
-    description: 'Completed a 10-week intensive program covering ML pipelines, model training, and AI-driven problem-solving with Google tools.',
-    tag: null,
-  },
-  {
-    role: 'FabLab Intern',
-    company: 'Vigyan Ashram',
-    duration: 'Feb 2025 – Mar 2025',
-    description: 'Led prototype development and innovation-driven projects with hands-on technical implementation in a maker environment.',
-    tag: null,
-  },
-];
+import { motion, useReducedMotion } from 'framer-motion';
+import { EXPERIENCES } from '../data/experiences';
+import SectionHeading from './SectionHeading';
 
 export default function Experience() {
-  const { ref, isVisible } = useScrollReveal();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="experience" className="py-24 md:py-32">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <h2 className="section-header text-3xl md:text-4xl gradient-text mb-16">
-            Where I've Worked
-          </h2>
+    <section id="experience" className="section-space border-t border-border/10" aria-labelledby="experience-heading">
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="02 / PROFESSIONAL JOURNEY"
+          title="Learning by building."
+          titleId="experience-heading"
+          description="Experience across AI and machine learning, workflow automation, and hands-on prototyping."
+        />
 
-          <div className="relative max-w-4xl mx-auto">
-            {/* Timeline line */}
-            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-black via-black/30 to-transparent md:-translate-x-px" />
+        <div className="relative mx-auto max-w-4xl">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-8 left-[0.4375rem] top-2 w-px bg-gradient-to-b from-accent/70 via-border/20 to-transparent"
+          />
 
-            {experiences.map((exp, i) => {
-              const isLeft = i % 2 === 0;
-              return (
-                <motion.div
-                  key={i}
-                  className={`relative flex flex-col md:flex-row mb-12 last:mb-0 ${
-                    isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
-                  }`}
-                  initial={{ opacity: 0, x: isLeft ? -40 : 40 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.6, delay: i * 0.15 }}
-                >
-                  {/* Timeline dot */}
-                  <div className="absolute left-0 md:left-1/2 w-3 h-3 rounded-full bg-black border-2 border-bg -translate-x-[5px] md:-translate-x-[6px] top-8 z-10">
-                    <div className="absolute inset-0 rounded-full bg-black/30 animate-ping" />
-                  </div>
+          <ol className="space-y-6 md:space-y-8">
+            {EXPERIENCES.map((experience, index) => (
+              <motion.li
+                key={experience.company}
+                className="relative pl-9 sm:pl-12"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.4,
+                  delay: shouldReduceMotion ? 0 : index * 0.06,
+                  ease: 'easeOut',
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-7 h-4 w-4 rounded-full border-[3px] border-bg bg-accent ring-1 ring-accent/40"
+                />
 
-                  {/* Spacer */}
-                  <div className="hidden md:block md:w-1/2" />
-
-                  {/* Card */}
-                  <div className={`ml-8 md:ml-0 md:w-1/2 ${isLeft ? 'md:pr-12' : 'md:pl-12'}`}>
-                    <div className="glass-card glass-card-hover p-6">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-8 h-8 rounded-lg bg-black/5 flex items-center justify-center flex-shrink-0">
-                          <Briefcase size={16} className="text-black" />
-                        </div>
-                        <div>
-                          <h3 className="font-heading font-semibold text-text-primary">{exp.role}</h3>
-                          <p className="text-sm text-black font-mono">{exp.company}</p>
-                        </div>
-                      </div>
-
-                      <p className="text-text-secondary text-sm leading-relaxed mb-4">
-                        {exp.description}
+                <article className="rounded-card border border-border/10 bg-card p-5 shadow-card sm:p-7">
+                  <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <p className="mb-1 text-sm font-medium text-accent">
+                        {experience.company}
                       </p>
+                      <h3 className="type-heading-3 text-primary">{experience.role}</h3>
+                    </div>
+                    <p className="w-fit shrink-0 rounded-pill border border-border/10 bg-surface px-3 py-1.5 font-mono text-xs text-secondary">
+                      <time dateTime={experience.startDate}>{experience.startLabel}</time>
+                      <span aria-hidden="true"> – </span>
+                      {experience.endDate ? (
+                        <time dateTime={experience.endDate}>{experience.endLabel}</time>
+                      ) : (
+                        <span>{experience.endLabel}</span>
+                      )}
+                    </p>
+                  </header>
 
-                      <div className="flex items-center gap-3">
-                        <span className="flex items-center gap-1.5 text-xs text-text-secondary">
-                          <Calendar size={12} /> {exp.duration}
-                        </span>
-                        {exp.tag && (
-                          <span className="pill-badge bg-black/5 border border-black/15 text-black">
-                            <Sparkles size={10} /> {exp.tag}
-                          </span>
-                        )}
-                      </div>
+                  <p className="mt-4 max-w-3xl text-sm leading-relaxed text-secondary">
+                    {experience.description}
+                  </p>
+
+                  <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-8">
+                    <div>
+                      <h4 className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">
+                        Responsibilities
+                      </h4>
+                      <ul className="space-y-2 text-sm leading-relaxed text-secondary">
+                        {experience.responsibilities.map((responsibility) => (
+                          <li key={responsibility} className="flex gap-2">
+                            <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                            <span>{responsibility}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">
+                        Verified contributions
+                      </h4>
+                      <ul className="space-y-2 text-sm leading-relaxed text-secondary">
+                        {experience.contributions.map((contribution) => (
+                          <li key={contribution} className="flex gap-2">
+                            <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                            <span>{contribution}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
+
+                  <div className="mt-6 border-t border-border/10 pt-4">
+                    <h4 className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">
+                      Technologies and methods
+                    </h4>
+                    <ul className="flex flex-wrap gap-2" aria-label="Technologies and methods">
+                      {experience.technologies.map((technology) => (
+                        <li
+                          key={technology}
+                          className="rounded-pill border border-border/10 bg-surface px-3 py-1.5 text-xs text-secondary"
+                        >
+                          {technology}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

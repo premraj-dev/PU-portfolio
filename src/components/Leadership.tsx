@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { Cpu, UserCheck, Users } from 'lucide-react';
+import { Cpu, Users } from 'lucide-react';
 
 const roles = [
   {

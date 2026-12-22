@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { Award, Zap, GraduationCap, FlaskConical, FileText, Trophy, CircleDot } from 'lucide-react';
+import { Award, Zap, FlaskConical, FileText, Trophy } from 'lucide-react';
 
 const achievements = [
   { icon: Award, title: '3rd Rank in FY', context: 'Academic Excellence' },

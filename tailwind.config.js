@@ -3,6 +3,14 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
+    screens: {
+      xs: '480px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         black: 'rgb(var(--color-ink) / <alpha-value>)',
@@ -12,18 +20,43 @@ export default {
           50: 'rgb(var(--color-bg-50) / <alpha-value>)',
           100: 'rgb(var(--color-bg-100) / <alpha-value>)',
         },
-        surface: 'rgb(var(--color-ink) / 0.03)',
+        card: 'rgb(var(--color-card) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
         primary: 'rgb(var(--color-ink) / <alpha-value>)',
         secondary: 'rgb(var(--color-ink-secondary) / <alpha-value>)',
         'text-primary': 'rgb(var(--color-ink) / <alpha-value>)',
         'text-secondary': 'rgb(var(--color-ink-secondary) / <alpha-value>)',
         muted: 'rgb(var(--color-muted) / <alpha-value>)',
+        accent: 'rgb(var(--color-accent) / <alpha-value>)',
+        'accent-secondary': 'rgb(var(--color-accent-secondary) / <alpha-value>)',
+        border: 'rgb(var(--color-border) / <alpha-value>)',
+        danger: 'rgb(var(--color-danger) / <alpha-value>)',
+        success: 'rgb(var(--color-success) / <alpha-value>)',
       },
       fontFamily: {
-        heading: ['"Syne"', 'sans-serif'],
+        heading: ['"Inter"', 'system-ui', 'sans-serif'],
         body: ['"Inter"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-        serif: ['"Gloock"', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        serif: ['"Inter"', 'system-ui', 'sans-serif'],
+      },
+      spacing: {
+        section: 'var(--space-section)',
+        gutter: 'var(--space-gutter)',
+      },
+      borderRadius: {
+        card: 'var(--radius-card)',
+        control: 'var(--radius-control)',
+        pill: 'var(--radius-pill)',
+      },
+      boxShadow: {
+        card: 'var(--shadow-card)',
+        'card-hover': 'var(--shadow-card-hover)',
+        focus: '0 0 0 3px rgb(var(--color-accent) / 0.18)',
+      },
+      transitionDuration: {
+        fast: 'var(--duration-fast)',
+        base: 'var(--duration-base)',
+        slow: 'var(--duration-slow)',
       },
       animation: {
         'gradient-xy': 'gradient-xy 3s ease infinite',

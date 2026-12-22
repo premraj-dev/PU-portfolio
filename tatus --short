@@ -1,0 +1,27 @@
+ index.html                         | 108 [32m++++[m[31m-[m
+ package-lock.json                  | 652 [32m+[m[31m--------------------------[m
+ package.json                       |  10 [32m+[m[31m-[m
+ src/App.tsx                        | 100 [32m+++[m[31m--[m
+ src/components/About.tsx           | 198 [32m++++[m[31m-----[m
+ src/components/Achievements.tsx    |   2 [32m+[m[31m-[m
+ src/components/BlogSection.tsx     | 134 [32m++++[m[31m--[m
+ src/components/Contact.tsx         | 412 [32m+++++++++++[m[31m------[m
+ src/components/Education.tsx       | 242 [32m++++++++[m[31m--[m
+ src/components/Experience.tsx      | 194 [32m++++[m[31m----[m
+ src/components/Footer.tsx          |  94 [32m++[m[31m--[m
+ src/components/Hero.tsx            | 149 [32m++[m[31m-----[m
+ src/components/Leadership.tsx      |   2 [32m+[m[31m-[m
+ src/components/LoadingScreen.tsx   |  12 [32m+[m[31m-[m
+ src/components/Navigation.tsx      | 297 [32m+++++++[m[31m------[m
+ src/components/ProjectsSection.tsx | 163 [32m++++[m[31m---[m
+ src/components/Research.tsx        | 105 [32m+++[m[31m--[m
+ src/components/Skills.tsx          | 160 [32m+++[m[31m----[m
+ src/hooks/useScrollReveal.ts       |  32 [32m+[m[31m-[m
+ src/index.css                      | 878 [32m+++++++++++++++++++++++++++++++++[m[31m----[m
+ src/pages/AdminBlogForm.tsx        | 238 [31m----------[m
+ src/pages/AdminDashboard.tsx       |  97 [32m++[m[31m--[m
+ src/pages/AdminLogin.tsx           |  40 [32m+[m[31m-[m
+ src/pages/BlogDetail.tsx           | 214 [32m+++++++[m[31m--[m
+ tailwind.config.js                 |  41 [32m+[m[31m-[m
+ vercel.json                        |   1 [32m+[m
+ 26 files changed, 2538 insertions(+), 2037 deletions(-)
