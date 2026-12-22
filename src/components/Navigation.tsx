@@ -1,159 +1,174 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, Download } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
-
-const NAV_ITEMS = [
-  { label: 'About', to: 'about' },
-  { label: 'Experience', to: 'experience' },
-  { label: 'Work', to: 'projects' },
-  { label: 'Blog', to: 'blog' },
-  { label: 'Publications', to: 'research' },
-  { label: 'Stack', to: 'skills' },
-  { label: 'Get in Touch', to: 'contact' },
-];
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Menu, X, Download } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import { SITE_NAVIGATION } from '../data/siteNavigation';
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
-  const { theme, toggleTheme } = useTheme();
+  const shouldReduceMotion = useReducedMotion();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((n) => n.to);
+    const sectionIds = SITE_NAVIGATION.map((item) => item.to);
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const currentSection = visibleSections[0];
+        if (currentSection) setActiveSection(currentSection.target.id);
       },
-      { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' }
+      { threshold: 0, rootMargin: '-80px 0px -65% 0px' }
     );
+    const observedSections = new Set<Element>();
+    const observeSections = () => {
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && !observedSections.has(section)) {
+          observer.observe(section);
+          observedSections.add(section);
+        }
+      });
+    };
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    observeSections();
+    const root = document.getElementById('root');
+    const mutationObserver = new MutationObserver(observeSections);
+    if (root) mutationObserver.observe(root, { childList: true, subtree: true });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
   }, []);
 
-  const scrollTo = (id: string) => {
-    setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  useEffect(() => {
+    if (!mobileOpen) return;
 
-  const downloadResume = () => {
-    const link = document.createElement('a');
-    link.href = '/premraj_umap_resume.pdf';
-    link.download = 'Premraj_Umap_Resume.pdf';
-    link.click();
-  };
+    const previousOverflow = document.body.style.overflow;
+    const menuButton = menuButtonRef.current;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableElements =
+        mobileMenuRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])'
+        );
+      if (!focusableElements?.length) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      menuButton?.focus();
+    };
+  }, [mobileOpen]);
+
+  const closeMobileMenu = () => setMobileOpen(false);
 
   return (
     <>
       <motion.nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-base ${
           scrolled
-            ? 'bg-bg/80 backdrop-blur-xl border-b border-black/5'
-            : 'bg-transparent'
+            ? 'border-border/10 bg-bg/85 shadow-card backdrop-blur-xl'
+            : 'border-transparent bg-transparent'
         }`}
-        initial={{ y: -100 }}
+        initial={shouldReduceMotion ? false : { y: -24 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: 'easeOut' }}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-xl font-heading font-bold gradient-text cursor-pointer shrink-0"
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-gutter">
+          <a
+            href="#hero"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-lg font-heading font-bold tracking-tight text-text-primary"
+            aria-label="PU — Home"
           >
             PU
-          </button>
+          </a>
 
-          <div className="hidden md:flex flex-1 items-center justify-center gap-4 lg:gap-6">
-            {NAV_ITEMS.filter((item) => item.to !== 'contact').map((item) => (
-              <button
+          <div className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1">
+            {SITE_NAVIGATION.map((item) => (
+              <a
                 key={item.to}
-                onClick={() => scrollTo(item.to)}
-                className={`relative py-2 text-[13px] lg:text-[15px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                href={`#${item.to}`}
+                aria-current={activeSection === item.to ? 'location' : undefined}
+                className={`relative inline-flex min-h-11 items-center whitespace-nowrap rounded-control px-2 text-xs font-medium transition-colors duration-fast xl:px-2.5 xl:text-sm ${
                   activeSection === item.to
-                    ? 'text-[rgb(var(--color-accent))]'
+                    ? 'text-accent'
                     : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {item.label}
                 {activeSection === item.to && (
                   <motion.div
-                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[rgb(var(--color-accent))]"
+                    className="absolute bottom-0 left-2 right-2 h-0.5 rounded-pill bg-accent"
                     layoutId="nav-indicator"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 400, damping: 32 }
+                    }
                   />
                 )}
-              </button>
+              </a>
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-2 lg:gap-4 shrink-0">
-            <button
-              onClick={downloadResume}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-black/5 border border-black/10 text-xs lg:text-sm font-medium text-text-secondary hover:text-[rgb(var(--color-accent))] hover:border-black/20 transition-all cursor-pointer whitespace-nowrap"
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <a
+              href="/premraj_umap_resume.pdf"
+              download="Premraj_Umap_Resume.pdf"
+              className="btn btn-secondary min-h-11 whitespace-nowrap text-sm"
             >
               <Download size={14} />
               Resume
-            </button>
-
-            <button
-              onClick={() => scrollTo('contact')}
-              className="px-3 lg:px-4 py-2 rounded-lg text-xs lg:text-sm font-semibold text-white bg-black hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
-            >
-              Get in Touch
-            </button>
-
-            <button
-              onClick={toggleTheme}
-              className="w-10 h-10 rounded-lg bg-black/5 border border-black/10 flex items-center justify-center text-text-secondary hover:text-[rgb(var(--color-accent))] hover:border-black/20 transition-all cursor-pointer shrink-0"
-              aria-label="Toggle theme"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={theme}
-                  initial={{ opacity: 0, rotate: -90 }}
-                  animate={{ opacity: 1, rotate: 0 }}
-                  exit={{ opacity: 0, rotate: 90 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center justify-center"
-                >
-                  {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-                </motion.span>
-              </AnimatePresence>
-            </button>
+            </a>
+            <ThemeToggle />
           </div>
 
-          <div className="md:hidden flex items-center gap-2 ml-auto">
+          <div className="ml-auto flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
             <button
-              onClick={toggleTheme}
-              className="w-9 h-9 rounded-lg bg-black/5 border border-black/10 flex items-center justify-center text-text-secondary cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-            <button
-              className="text-text-primary p-2 cursor-pointer"
+              ref={menuButtonRef}
+              type="button"
+              className="btn btn-ghost h-11 w-11 min-h-11 p-0"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
+              aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
             >
-              <Menu size={24} />
+              <Menu size={24} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -162,39 +177,53 @@ export default function Navigation() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-bg/95 backdrop-blur-xl flex flex-col items-center justify-center"
-            initial={{ opacity: 0 }}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-bg/95 px-gutter backdrop-blur-xl lg:hidden"
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
           >
-            <button
-              className="absolute top-5 right-6 text-text-primary p-2 cursor-pointer"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Close menu"
-            >
-              <X size={28} />
-            </button>
-            <nav className="flex flex-col items-center gap-8">
-              {NAV_ITEMS.map((item, i) => (
-                <motion.button
-                  key={item.to}
-                  onClick={() => scrollTo(item.to)}
-                  className="text-2xl font-heading font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
-                >
-                  {item.label}
-                </motion.button>
-              ))}
-            </nav>
-            <button
-              onClick={downloadResume}
-              className="mt-8 flex items-center gap-2 text-lg font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
-            >
-              <Download size={18} /> Download Resume
-            </button>
+            <div ref={mobileMenuRef} className="contents">
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className="btn btn-ghost absolute right-4 top-4 h-12 w-12 min-h-12 p-0 sm:right-6 sm:top-5"
+                onClick={closeMobileMenu}
+                aria-label="Close menu"
+              >
+                  <X size={24} aria-hidden="true" />
+              </button>
+              <nav aria-label="Mobile" className="flex max-h-[75vh] flex-col items-center gap-1 overflow-y-auto">
+                {SITE_NAVIGATION.map((item, i) => (
+                  <motion.a
+                    key={item.to}
+                    href={`#${item.to}`}
+                    onClick={closeMobileMenu}
+                    aria-current={activeSection === item.to ? 'location' : undefined}
+                    className="flex min-h-12 items-center rounded-control px-5 text-xl font-heading font-semibold text-text-secondary transition-colors duration-fast hover:text-text-primary sm:text-2xl"
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: shouldReduceMotion ? 0 : i * 0.025,
+                      duration: shouldReduceMotion ? 0 : 0.2,
+                    }}
+                  >
+                    {item.label}
+                  </motion.a>
+                ))}
+              </nav>
+              <a
+                href="/premraj_umap_resume.pdf"
+                download="Premraj_Umap_Resume.pdf"
+                className="btn btn-secondary mt-6 min-h-12"
+              >
+                <Download size={18} /> Download Resume
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

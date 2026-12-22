@@ -1,47 +1,77 @@
-import { useEffect, useState, useCallback } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ParticlesProvider } from '@tsparticles/react';
-import { loadSlim } from '@tsparticles/slim';
-import { tsParticles } from '@tsparticles/engine';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
-import LoadingScreen from './components/LoadingScreen';
 import Navigation from './components/Navigation';
+import SeoMeta from './components/SeoMeta';
 import Hero from './components/Hero';
+import CredibilityStrip from './components/CredibilityStrip';
 import About from './components/About';
 import Experience from './components/Experience';
 import ProjectsSection from './components/ProjectsSection';
 import BlogSection from './components/BlogSection';
 import Research from './components/Research';
 import Skills from './components/Skills';
-import Achievements from './components/Achievements';
-import Certifications from './components/Certifications';
-import Leadership from './components/Leadership';
+import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-// Admin imports
-import ProtectedRoute from './components/ProtectedRoute';
-import AdminLogin from './pages/AdminLogin';
-import AdminDashboard from './pages/AdminDashboard';
-// Blog imports
-import BlogDetail from './pages/BlogDetail';
+import {
+  createStructuredData,
+  PERSON_ID,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+  WEBSITE_ID,
+} from './lib/seo';
+
+const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const BlogDetail = lazy(() => import('./pages/BlogDetail'));
+const ProjectCaseStudy = lazy(() => import('./pages/ProjectCaseStudy'));
 
 // Main portfolio page component
-function MainPortfolio({ loaded }: { loaded: boolean }) {
+function MainPortfolio() {
+  const { hash, pathname } = useLocation();
+  const initialLocation = useRef({ hash, pathname });
+
+  useEffect(() => {
+    const { hash: initialHash, pathname: initialPathname } = initialLocation.current;
+    if (initialPathname !== '/' || !initialHash) return undefined;
+
+    const targetId = initialHash.slice(1);
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView();
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <>
-      <LoadingScreen />
+      <SeoMeta
+        title={SITE_TITLE}
+        description={SITE_DESCRIPTION}
+        path="/"
+        structuredData={createStructuredData({
+          '@type': 'ProfilePage',
+          '@id': `${SITE_URL}#profile`,
+          url: SITE_URL,
+          name: SITE_TITLE,
+          isPartOf: { '@id': WEBSITE_ID },
+          mainEntity: { '@id': PERSON_ID },
+        })}
+      />
       <Navigation />
-      <main className={loaded ? 'opacity-100' : 'opacity-0'} style={{ transition: 'opacity 0.5s ease' }}>
+      <main>
         <Hero />
+        <CredibilityStrip />
         <About />
         <Experience />
         <ProjectsSection />
         <BlogSection />
         <Research />
         <Skills />
-        <Achievements />
-        <Certifications />
-        <Leadership />
+        <Education />
         <Contact />
       </main>
       <Footer />
@@ -50,28 +80,18 @@ function MainPortfolio({ loaded }: { loaded: boolean }) {
 }
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
-  const particlesInit = useCallback(async () => {
-    await loadSlim(tsParticles);
-  }, []);
-  useEffect(() => {
-    const timer = setTimeout(() => setLoaded(true), 2000);
-    return () => clearTimeout(timer);
-  }, []);
   return (
     <ThemeProvider>
-      <ParticlesProvider init={particlesInit}>
-        <Router>
+      <Router>
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <Suspense fallback={<main id="main-content" tabIndex={-1} className="sr-only" role="status">Loading page</main>}>
           <Routes>
-            {/* Public Portfolio Route */}
-            <Route path="/" element={<MainPortfolio loaded={loaded} />} />
-
-            {/* Blog Detail Route */}
+            <Route path="/" element={<MainPortfolio />} />
             <Route path="/blog/:id" element={<BlogDetail />} />
-
-            {/* Admin Login Route */}
+            <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
             <Route path="/admin" element={<AdminLogin />} />
-            {/* Protected Admin Dashboard Route */}
             <Route
               path="/admin/dashboard"
               element={
@@ -81,8 +101,8 @@ export default function App() {
               }
             />
           </Routes>
-        </Router>
-      </ParticlesProvider>
+        </Suspense>
+      </Router>
     </ThemeProvider>
   );
 }

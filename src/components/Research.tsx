@@ -1,55 +1,80 @@
-import { motion } from 'framer-motion';
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import { BookOpen, ExternalLink } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { BookOpen } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 export default function Research() {
-  const { ref, isVisible } = useScrollReveal();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="research" className="py-24 md:py-32">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+    <section
+      id="research"
+      className="section-space border-t border-border/10"
+      aria-labelledby="research-heading"
+    >
+      <div className="mx-auto max-w-7xl px-6">
+        <SectionHeading
+          eyebrow="04 / RESEARCH & INNOVATION"
+          title="Exploring what comes next."
+          titleId="research-heading"
+        />
+
+        <motion.article
+          aria-labelledby="research-title"
+          className="max-w-4xl rounded-card border border-border/10 bg-card p-5 shadow-card sm:p-8"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.4, ease: 'easeOut' }}
         >
-          <h2 className="section-header text-3xl md:text-4xl gradient-text mb-16">
-            Published Research
-          </h2>
-
-          <div className="glass-card gradient-border p-8 md:p-10 max-w-3xl relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-black to-black/30" />
-
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-black/5 flex items-center justify-center flex-shrink-0">
-                <BookOpen size={24} className="text-black" />
-              </div>
-              <div>
-                <span className="pill-badge bg-black/5 border border-black/15 text-black mb-3 inline-flex">
-                  Conference Paper
-                </span>
-                <h3 className="text-xl font-heading font-semibold text-text-primary leading-snug">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex min-w-0 items-start gap-2 sm:gap-4">
+              <span
+                aria-hidden="true"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-control border border-accent/20 bg-accent/10 text-accent"
+              >
+                <BookOpen size={20} strokeWidth={1.8} />
+              </span>
+              <div className="min-w-0">
+                <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">
+                  Conference presentation
+                </p>
+                <h3 id="research-title" className="type-heading-2 text-primary">
                   Statistical Method for Interpretable Machine Learning Models
                 </h3>
               </div>
             </div>
 
-            <p className="text-text-secondary text-sm leading-relaxed mb-4">
-              Research on improving ML model transparency and interpretability using statistical
-              methods, presented at the National Level Students Conference on IT, Commerce and
-              Management.
-            </p>
-
-            <p className="text-xs font-mono text-muted mb-6">
-              National Level Students Conference on IT, Commerce and Management
-            </p>
-
-            <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted cursor-not-allowed">
-              Paper link coming soon <ExternalLink size={14} />
+            <span className="w-fit shrink-0 rounded-pill border border-accent/25 bg-accent/10 px-3 py-1.5 font-mono text-xs font-medium text-accent">
+              Presented
             </span>
           </div>
-        </motion.div>
+
+          <dl className="mt-7 grid gap-5 border-t border-border/10 pt-5 sm:grid-cols-2 sm:gap-8">
+            <div>
+              <dt className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">
+                Research focus
+              </dt>
+              <dd className="text-sm leading-relaxed text-secondary">
+                Applying statistical methods to improve machine-learning model
+                interpretability and transparency.
+              </dd>
+            </div>
+            <div>
+              <dt className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">
+                Conference
+              </dt>
+              <dd className="text-sm leading-relaxed text-secondary">
+                National Level Students Conference on IT, Commerce and Management
+              </dd>
+            </div>
+          </dl>
+
+          <p className="mt-6 border-t border-border/10 pt-4 text-sm leading-relaxed text-muted">
+            The portfolio records a conference presentation, but does not document a
+            publication date, author list, formal abstract, DOI, or official paper URL.
+            No publication status is implied.
+          </p>
+        </motion.article>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { useState, useEffect, FormEvent, ChangeEvent, CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
-import AdminBlogForm from './AdminBlogForm';
 
 type Project = {
   id: string;
@@ -108,83 +107,79 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div style={styles.page}>
+    <main style={styles.page}>
       <div style={styles.header}>
-        <h1 style={styles.heading}>Admin Dashboard</h1>
-        <button onClick={handleLogout} style={styles.logoutBtn}>Log out</button>
+        <h1 id="main-content" tabIndex={-1} style={styles.heading}>Admin Dashboard</h1>
+        <button type="button" onClick={handleLogout} style={styles.logoutBtn}>Log out</button>
       </div>
 
-      <div style={{ maxWidth: 800, margin: '0 auto 2rem' }}>
-        <AdminBlogForm />
-      </div>
-
-      <hr style={{ maxWidth: 800, margin: '2rem auto', borderColor: '#2a2a2e' }} />
+      <hr style={{ maxWidth: 800, margin: '2rem auto', borderColor: 'rgb(var(--color-border) / 0.12)' }} />
 
       <form onSubmit={handleSubmit} style={styles.form}>
         <div style={styles.row}>
           <div style={styles.field}>
-            <label style={styles.label}>Title</label>
-            <input name="title" value={form.title} onChange={handleChange} style={styles.input} required />
+            <label style={styles.label} htmlFor="dashboard-title">Title</label>
+            <input id="dashboard-title" name="title" value={form.title} onChange={handleChange} style={styles.input} required />
           </div>
           <div style={styles.field}>
-            <label style={styles.label}>Tech stack (comma-separated)</label>
-            <input name="tech_stack" value={form.tech_stack} onChange={handleChange} style={styles.input} placeholder="React, Node.js, Supabase" />
+            <label style={styles.label} htmlFor="dashboard-tech-stack">Tech stack (comma-separated)</label>
+            <input id="dashboard-tech-stack" name="tech_stack" value={form.tech_stack} onChange={handleChange} style={styles.input} placeholder="React, Node.js, Supabase" />
           </div>
         </div>
 
         <div style={styles.field}>
-          <label style={styles.label}>Description</label>
-          <textarea name="description" value={form.description} onChange={handleChange} style={{ ...styles.input, minHeight: 90 }} required />
+          <label style={styles.label} htmlFor="dashboard-description">Description</label>
+          <textarea id="dashboard-description" name="description" value={form.description} onChange={handleChange} style={{ ...styles.input, minHeight: 90 }} required />
         </div>
 
         <div style={styles.row}>
           <div style={styles.field}>
-            <label style={styles.label}>Status</label>
-            <select name="status" value={form.status} onChange={handleChange} style={styles.input}>
+            <label style={styles.label} htmlFor="dashboard-status">Status</label>
+            <select id="dashboard-status" name="status" value={form.status} onChange={handleChange} style={styles.input}>
               <option value="Completed">Completed</option>
               <option value="In Development">In Development</option>
               <option value="Deployed">Deployed</option>
             </select>
           </div>
           <div style={styles.field}>
-            <label style={styles.label}>Category</label>
-            <input name="category" value={form.category} onChange={handleChange} style={styles.input} placeholder="ML/AI" />
+            <label style={styles.label} htmlFor="dashboard-category">Category</label>
+            <input id="dashboard-category" name="category" value={form.category} onChange={handleChange} style={styles.input} placeholder="ML/AI" />
           </div>
           <div style={styles.field}>
-            <label style={styles.label}>Date (e.g. 4 May 2026)</label>
-            <input name="project_date" value={form.project_date} onChange={handleChange} style={styles.input} />
-          </div>
-        </div>
-
-        <div style={styles.row}>
-          <div style={styles.field}>
-            <label style={styles.label}>Rating (0–5)</label>
-            <input name="rating" type="number" step="0.1" min="0" max="5" value={form.rating} onChange={handleChange} style={styles.input} />
-          </div>
-          <div style={styles.field}>
-            <label style={styles.label}>Ratings count</label>
-            <input name="ratings_count" type="number" min="0" value={form.ratings_count} onChange={handleChange} style={styles.input} />
+            <label style={styles.label} htmlFor="dashboard-project-date">Date (e.g. 4 May 2026)</label>
+            <input id="dashboard-project-date" name="project_date" value={form.project_date} onChange={handleChange} style={styles.input} />
           </div>
         </div>
 
         <div style={styles.row}>
           <div style={styles.field}>
-            <label style={styles.label}>Image URL (main)</label>
-            <input name="image_url" value={form.image_url} onChange={handleChange} style={styles.input} placeholder="https://..." />
+            <label style={styles.label} htmlFor="dashboard-rating">Rating (0–5)</label>
+            <input id="dashboard-rating" name="rating" type="number" step="0.1" min="0" max="5" value={form.rating} onChange={handleChange} style={styles.input} />
           </div>
           <div style={styles.field}>
-            <label style={styles.label}>Live project URL</label>
-            <input name="project_url" value={form.project_url} onChange={handleChange} style={styles.input} placeholder="https://..." />
+            <label style={styles.label} htmlFor="dashboard-ratings-count">Ratings count</label>
+            <input id="dashboard-ratings-count" name="ratings_count" type="number" min="0" value={form.ratings_count} onChange={handleChange} style={styles.input} />
+          </div>
+        </div>
+
+        <div style={styles.row}>
+          <div style={styles.field}>
+            <label style={styles.label} htmlFor="dashboard-image-url">Image URL (main)</label>
+            <input id="dashboard-image-url" name="image_url" value={form.image_url} onChange={handleChange} style={styles.input} placeholder="https://..." />
           </div>
           <div style={styles.field}>
-            <label style={styles.label}>GitHub URL</label>
-            <input name="github_url" value={form.github_url} onChange={handleChange} style={styles.input} placeholder="https://github.com/..." />
+            <label style={styles.label} htmlFor="dashboard-project-url">Live project URL</label>
+            <input id="dashboard-project-url" name="project_url" value={form.project_url} onChange={handleChange} style={styles.input} placeholder="https://..." />
+          </div>
+          <div style={styles.field}>
+            <label style={styles.label} htmlFor="dashboard-github-url">GitHub URL</label>
+            <input id="dashboard-github-url" name="github_url" value={form.github_url} onChange={handleChange} style={styles.input} placeholder="https://github.com/..." />
           </div>
         </div>
 
         <div style={styles.field}>
-          <label style={styles.label}>Gallery images (comma-separated URLs)</label>
-          <input name="gallery" value={form.gallery} onChange={handleChange} style={styles.input} placeholder="https://img1.png, https://img2.png" />
+          <label style={styles.label} htmlFor="dashboard-gallery">Gallery images (comma-separated URLs)</label>
+          <input id="dashboard-gallery" name="gallery" value={form.gallery} onChange={handleChange} style={styles.input} placeholder="https://img1.png, https://img2.png" />
         </div>
 
         <label style={styles.checkboxLabel}>
@@ -192,7 +187,7 @@ export default function AdminDashboard() {
           Feature this project
         </label>
 
-        {status && <p style={styles.status}>{status}</p>}
+        {status && <p style={styles.status} role={status.startsWith('Something went wrong') ? 'alert' : 'status'}>{status}</p>}
 
         <button type="submit" style={styles.submitBtn} disabled={saving}>
           {saving ? 'Adding…' : 'Add project'}
@@ -204,35 +199,35 @@ export default function AdminDashboard() {
         {projects.map((p) => (
           <div key={p.id} style={styles.listItem}>
             <div>
-              <strong style={{ color: '#fafafa' }}>{p.title}</strong>
-              <p style={{ color: '#a1a1aa', fontSize: '0.85rem', margin: '4px 0 0' }}>
+              <strong style={{ color: 'rgb(var(--color-ink))' }}>{p.title}</strong>
+              <p style={{ color: 'rgb(var(--color-ink-secondary))', fontSize: '0.85rem', margin: '4px 0 0' }}>
                 {p.tech_stack?.join(', ')}
               </p>
             </div>
-            <button onClick={() => handleDelete(p.id)} style={styles.deleteBtn}>Delete</button>
+            <button type="button" onClick={() => handleDelete(p.id)} style={styles.deleteBtn} aria-label={`Delete ${p.title}`}>Delete</button>
           </div>
         ))}
-        {projects.length === 0 && <p style={{ color: '#71717a' }}>No projects yet — add your first one above.</p>}
+        {projects.length === 0 && <p style={{ color: 'rgb(var(--color-muted))' }}>No projects yet — add your first one above.</p>}
       </div>
-    </div>
+    </main>
   );
 }
 
 const styles: { [key: string]: CSSProperties } = {
-  page: { minHeight: '100vh', background: '#0f0f10', padding: '2rem', fontFamily: 'system-ui, sans-serif' },
+  page: { minHeight: '100vh', background: 'rgb(var(--color-bg))', color: 'rgb(var(--color-ink))', padding: '2rem', fontFamily: 'Inter, system-ui, sans-serif' },
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: 800, margin: '0 auto 1.5rem' },
-  heading: { color: '#fafafa', margin: 0 },
-  logoutBtn: { background: 'transparent', border: '1px solid #2a2a2e', color: '#d4d4d8', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer' },
-  form: { maxWidth: 800, margin: '0 auto', background: '#18181b', border: '1px solid #2a2a2e', borderRadius: 12, padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
+  heading: { color: 'rgb(var(--color-ink))', margin: 0 },
+  logoutBtn: { background: 'transparent', border: '1px solid rgb(var(--color-border) / 0.16)', color: 'rgb(var(--color-ink-secondary))', padding: '0.5rem 1rem', borderRadius: 'var(--radius-control)', cursor: 'pointer', minHeight: 44 },
+  form: { maxWidth: 800, margin: '0 auto', background: 'rgb(var(--color-card))', border: '1px solid rgb(var(--color-border) / 0.12)', borderRadius: 'var(--radius-card)', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
   row: { display: 'flex', gap: '1rem', flexWrap: 'wrap' },
   field: { flex: 1, minWidth: 200, display: 'flex', flexDirection: 'column' },
-  label: { color: '#d4d4d8', fontSize: '0.85rem', marginBottom: 6 },
-  input: { background: '#0f0f10', border: '1px solid #2a2a2e', borderRadius: 8, padding: '0.6rem 0.75rem', color: '#fafafa', fontSize: '0.9rem', outline: 'none', fontFamily: 'inherit' },
-  checkboxLabel: { color: '#d4d4d8', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: 8 },
-  status: { color: '#4ade80', fontSize: '0.85rem', margin: 0 },
-  submitBtn: { background: '#fafafa', color: '#0f0f10', border: 'none', borderRadius: 8, padding: '0.7rem', fontWeight: 600, cursor: 'pointer' },
-  subheading: { color: '#fafafa', maxWidth: 800, margin: '2rem auto 1rem' },
+  label: { color: 'rgb(var(--color-ink-secondary))', fontSize: '0.85rem', marginBottom: 6 },
+  input: { background: 'rgb(var(--color-bg-50))', border: '1px solid rgb(var(--color-control-border))', borderRadius: 'var(--radius-control)', padding: '0.6rem 0.75rem', color: 'rgb(var(--color-ink))', fontSize: '0.9rem', fontFamily: 'inherit' },
+  checkboxLabel: { color: 'rgb(var(--color-ink-secondary))', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: 8 },
+  status: { color: 'rgb(var(--color-success))', fontSize: '0.85rem', margin: 0 },
+  submitBtn: { background: 'rgb(var(--color-accent))', color: 'rgb(var(--color-on-accent))', border: 'none', borderRadius: 'var(--radius-control)', padding: '0.7rem', fontWeight: 600, cursor: 'pointer' },
+  subheading: { color: 'rgb(var(--color-ink))', maxWidth: 800, margin: '2rem auto 1rem' },
   list: { maxWidth: 800, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '0.5rem' },
-  listItem: { background: '#18181b', border: '1px solid #2a2a2e', borderRadius: 8, padding: '0.9rem 1.1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
-  deleteBtn: { background: 'transparent', border: '1px solid #7f1d1d', color: '#f87171', padding: '0.4rem 0.8rem', borderRadius: 6, cursor: 'pointer', fontSize: '0.85rem' },
+  listItem: { background: 'rgb(var(--color-card))', border: '1px solid rgb(var(--color-border) / 0.12)', borderRadius: 'var(--radius-control)', padding: '0.9rem 1.1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+  deleteBtn: { background: 'transparent', border: '1px solid rgb(var(--color-danger) / 0.6)', color: 'rgb(var(--color-danger))', padding: '0.4rem 0.8rem', borderRadius: 'var(--radius-control)', cursor: 'pointer', fontSize: '0.85rem', minHeight: 44 },
 };
