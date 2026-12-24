@@ -1,147 +1,53 @@
 PREMRAJ NAVANATH UMAP
-B.Sc. - Artificial Intelligence & Machine Learning
-
-Phone: +91-7020244035
-Email: 5301598@mitacsc.edu.in
-Location: Pune, Maharashtra, India - 412208
-LinkedIn: https://www.linkedin.com/in/premraj-umap-028035375
-
+Software Engineering | AI & Automation
+Pune, Maharashtra, India | +91-7020244035 | thepremraj01@gmail.com
+LinkedIn | GitHub | Portfolio
 PROFESSIONAL SUMMARY
-
-Third-year B.Sc. AI & ML student with a 9.54 CGPA, specializing in Machine Learning, Generative AI, and Agentic Systems. Experienced in building and deploying intelligent applications using Python, Scikit-learn, FastAPI, and LangGraph. Passionate about developing scalable, production-ready AI solutions that solve real-world problems.
-
-KEY EXPERTISE
-
-Python, SQL, AWS, Machine Learning, OpenCV, Computer Vision, Deep Learning, Docker, AI Automation, Large Language Models, REST API Development, FastAPI.
-
+B.Sc. AI & Machine Learning student (graduating 2027) with industrial software experience in ERP integration and
+intelligent automation. Builds reliable applications across backend development, machine learning and Generative AI.
+TECHNICAL SKILLS
+Languages & Databases: Python, SQL, JavaScript, TypeScript, SQLite, PostgreSQL, Supabase
+AI/ML & GenAI: Machine Learning, Deep Learning, Scikit-learn, OpenCV, OCR, LLMs, LangGraph, RAG, Agentic AI
+Backend & Web: FastAPI, Flask, React, REST APIs, Authentication, Role-Based Access Control
+Automation & Integration: Playwright, ERP Integration, Workflow Automation
+Tools & Practices: Git, GitHub, Docker, Render, AWS (fundamentals), Software Testing, Debugging
+PROFESSIONAL EXPERIENCE
+AI & Automation Developer — Apprentice | Kailash Vahn Private Limited Sep 2026 – Present
+• Develop ERP-integrated manufacturing workflows with REST APIs and Playwright, connecting applications to TCS iON
+ERP and automating work order and job order processing.
+• Implement multi-level Bill of Materials processing and inventory validation, translating operational requirements into
+functional manufacturing workflows.
+• Build database management, data synchronization and transaction validation to support consistent records across
+workflows.
+• Improve reliability through status monitoring, error handling, controlled recovery, testing and debugging.
+Machine Learning Intern | InTrainz — IT Services Jan 2026 – Mar 2026
+• Performed preprocessing and exploratory analysis with Python and Scikit-learn to prepare data for modeling.
+• Trained and evaluated supervised and unsupervised models, including Linear and Logistic Regression, SVM and KMeans.
+FabLab Intern | Vigyan Ashram Feb 2025 – Mar 2025
+• Led an intern team and built Arduino-based IoT prototypes, handling circuit interfacing, sensor integration and
+hardware implementation.
+TECHNICAL PROJECTS
+Nexus AI — Multi-Agent LLM Decision System | GitHub
+Python, LangGraph, Groq API, RAG, Streamlit, SQLite
+• Architected a LangGraph workflow that routes queries to direct answers or an Ideator–Critic debate, followed by
+convergence checks and recommendation synthesis.
+• Integrated LLM reasoning with live-data and keyword-based knowledge retrieval, persisting multi-turn chats in
+SQLite.
+NutriCore AI — ML Nutrition Recommendation Engine | GitHub | Live App
+Python, Scikit-learn, Gradient Boosting, Flask, Docker, Render
+• Trained nine Gradient Boosting regressors on 5,000 synthetic samples, achieving approximately 30 kcal hold-out MAE
+for calorie prediction on synthetic data.
+• Developed Flask REST APIs for personalized predictions; containerized with Docker and deployed on Render.
+VaxiCare — AI Vaccination & Risk Management Platform | Live App | GitHub
+React, Python, FastAPI, Scikit-learn, Supabase, REST APIs
+• Developed a full-stack prototype with parent and ASHA worker portals, backed by FastAPI services and Supabase
+data.
+• Implemented Logistic Regression risk scoring to prioritize ASHA follow-ups, with risk-based reminders and
+multilingual message templates.
 EDUCATION
-
-MAEER's MIT Arts Commerce & Science College Alandi (D), Pune
-2024 - 2027
-B.Sc. - Artificial Intelligence & Machine Learning
-CGPA: 9.54 / 10
-
-Shri Sambhajiraje Secondary And Higher Secondary School, Pune
-2023
-12th | HSC | Percentage: 66 / 100
-
-Shri Sambhajiraje Secondary And Higher Secondary School, Pune
-2021
-10th | SSC | Percentage: 92.40 / 100
-
-INTERNSHIPS
-
-1. Kailash Vahn Private Limited
-AI & Automation Developer - Apprentice
-02 Sep, 2026 - Present
-
-Key Skills:
-Python, Playwright Automation, REST API Integration, System Integration, Database Management, Software Testing and Debugging.
-
-- Developed ERP automation using Playwright and REST APIs, reducing manual effort and streamlining operations.
-- Automated work order execution, inventory management and BOM processing to improve operational efficiency.
-- Implemented system integration, data synchronization and transaction validation to minimize errors and improve reliability.
-
-2. InTrainz | IT Services
-Machine Learning Intern
-01 Jan, 2026 - 01 Mar, 2026
-
-Key Skills:
-Machine Learning, Scikit-Learn, EDA, Data Preprocessing, Model Training & Evaluation.
-
-- Applied Python programming and core Machine Learning concepts to understand data-driven problem-solving and practical ML applications.
-- Explored supervised and unsupervised learning algorithms, including Linear Regression, Logistic Regression, SVM, and K-Means Clustering.
-- Developed hands-on ML projects involving data preprocessing, model training, and performance evaluation.
-
-3. Vigyan Ashram | Education
-FabLab Intern
-27 Feb, 2025 - 31 Mar, 2025
-
-Key Skills:
-Hands-on Learning, Arduino, Embedded Systems, Product Design, Project Planning, Project Management Skills.
-
-- Completed a 1-month offline FabLab internship at Vigyan Ashram, gaining hands-on experience in IoT and Arduino-based development.
-- Worked on practical hardware implementation, circuit interfacing, sensor integration, and prototype development.
-- Applied technical problem-solving and innovation skills to transform ideas into functional prototypes.
-
-PROJECTS
-
-1. NutriCore AI - ML-Powered Nutrition Recommendation Engine
-
-Team Size: 2
-
-Key Skills:
-Python, Scikit-learn, Render, Gradient Boosting, Model Evaluation, Docker, Render Deployment.
-
-Project Link:
-https://nutricore-iui0.onrender.com
-
-- Developed a nutrition recommendation engine using 9 Gradient Boosting models trained on 5,000 synthetic samples.
-- Achieved approximately 30 kcal MAE through model training and performance evaluation.
-- Built and deployed REST APIs using Flask and Docker for personalized nutrition recommendations.
-
-2. Nexus AI - Multi-Agent LLM Debate & Decision System
-
-Team Size: 1
-
-Key Skills:
-Python, LangGraph, Groq API, Ollama, RAG, Streamlit, SQLite.
-
-- Architected a multi-agent AI system using LangGraph with specialized Ideator, Critic, and Supervisor agents.
-- Integrated Groq and Ollama LLMs to generate, evaluate, and refine intelligent recommendations.
-- Implemented collaborative agent workflows for structured analysis, critical evaluation, and AI-driven decision-making.
-
-3. VaxiCare - AI-Powered Child Vaccination & Risk Management Platform
-
-Team Size: 2
-
-Key Skills:
-Python, FastAPI, Machine Learning, Supabase, REST API Development, Render Deployment, Risk Prediction.
-
-Project Link:
-https://vaxicare-frontend.onrender.com
-
-- Built a product-focused platform for Parents and ASHA Workers to track vaccinations, risks, and follow-up actions.
-- Developed an ML-backed reminder engine with risk-based schedules, multilingual templates, and ASHA priority ranking.
-- Deployed a scalable React, FastAPI, and Supabase-ready prototype for future SMS/IVR integration.
-
-ACHIEVEMENTS
-
-- Secured 3rd rank in FY class (Topper).
-- MIT India Hackathon - Finalist: Innovative Product-Based Model.
-- Smart India Hackathon - College-Level Finalist.
-
-POSITIONS OF RESPONSIBILITY
-
-Technical Head, Scitect Club, MIT ACS College, Pune
-
-- Lead the technical activities and projects of the Scitect Club.
-- Coordinate workshops, technical events, and innovation initiatives.
-
-Team Leader, FabLab Internship Training - Vigyan Ashram FabLab
-
-- Led a team of interns during the FabLab Internship Training program.
-- Guided team members in problem-solving, prototyping, and technical activities.
-
-WEB LINKS
-
-GitHub: https://github.com/premraj-dev
-Personal Portfolio: https://www.premrajumap.dev
-
-PERSONAL DETAILS
-
-Gender: Male
-Date of Birth: 01 Nov, 2005
-Marital Status: Single
-Known Languages: English, Marathi, Hindi
-
-Current Address:
-At Post Jategaon Bk, Shirur, Pune, Maharashtra, India - 412208
-
-Phone Numbers:
-+91-7020244035
-+91-7066244035
-
-Emails:
-5301598@mitacsc.edu.in
-thepremraj01@gmail.com
+B.Sc. Artificial Intelligence & Machine Learning | CGPA: 9.54/10 2024 – 2027
+MAEER’s MIT Arts, Commerce & Science College, Alandi, Pune
+ACHIEVEMENTS & LEADERSHIP
+• Technical Head, Scitect Club, MIT ACS College, Pune.
+• Secured 3rd rank in the first-year B.Sc. AI/ML class.
+• Finalist, MIT India Hackathon (Innovative Product-Based Model); College-Level Finalist, Smart India Hackathon.
